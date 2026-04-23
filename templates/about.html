@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMEO - About Us</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="header-left">
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="logo">
+                <a href="{% url 'home' %}"><h1> HOMEO</h1></a>
+            </div>
+            
+            <div class="header-right">
+                <div class="search-container">
+                    <div class="search" id="search">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-input-wrapper" id="searchInputWrapper">
+                            <input type="text" class="search-input" id="searchInput" placeholder="Search products..." />
+                        </div>
+                    </div>
+                </div>
+                <a href="{% url 'login' %}" class="user-icon"><i class="fas fa-user"></i></a>
+                <a href="{% url 'cart' %}" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="sidebar-overlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'products' %}">All Products</a></li>
+            <li class="submenu">
+                <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                <ul>
+                    {% if categories %}
+                        {% for category in categories %}
+                        <li><a href="{% url 'products' %}?category={{ category.id }}">{{ category.name }}</a></li>
+                        {% endfor %}
+                    {% else %}
+                        <li>No categories available</li>
+                    {% endif %}
+                </ul>
+            </li>
+            <li><a href="{% url 'return_policy' %}">Return Policy</a></li>
+            <li><a href="{% url 'about' %}" class="active">About Us</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content about-page">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a> &gt; 
+            <span>About Us</span>
+        </div>
+
+        <div class="about-content">
+            <div class="section-title">
+                <h2>Our Story</h2>
+            </div>
+            
+            <div class="about-section">
+                <p>Welcome to HOMEO, where comfort meets luxury in every stitch of our premium pajamas.</p>
+                
+                <p>Founded in 2022, HOMEO was born from a simple desire: to create sleepwear that feels as good as it looks. Our founder, after years of struggling to find pajamas that were both comfortable and stylish, decided to create her own line that would satisfy both requirements.</p>
+                
+                <p>At HOMEO, we believe that quality sleep starts with quality sleepwear. That's why we meticulously select only the finest materials for our pajamas, ensuring they provide the utmost comfort while you rest.</p>
+            </div>
+            
+            <div class="section-title">
+                <h2>Our Mission</h2>
+            </div>
+            
+            <div class="about-section">
+                <p>Our mission is to enhance your sleep experience through exceptionally crafted pajamas that combine comfort, style, and sustainability.</p>
+                
+                <p>We are committed to:</p>
+                <ul>
+                    <li>Creating pajamas that feel like a second skin</li>
+                    <li>Using eco-friendly materials and processes</li>
+                    <li>Supporting ethical manufacturing practices</li>
+                    <li>Providing outstanding customer service</li>
+                </ul>
+            </div>
+            
+            <div class="section-title">
+                <h2>Our Materials</h2>
+            </div>
+            
+            <div class="about-section">
+                <p>We believe that what touches your skin matters. That's why we carefully source our materials to ensure they meet our high standards for quality, comfort, and sustainability.</p>
+                
+                <p>Our premium collections include:</p>
+                <ul>
+                    <li><strong>Silk Pajamas:</strong> Made from 100% Mulberry silk, known for its smooth texture and hypoallergenic properties</li>
+                    <li><strong>Cotton Pajamas:</strong> Crafted from organic, long-staple cotton for breathability and durability</li>
+                    <li><strong>Lace Pajamas:</strong> Created with the finest lace and cotton blends for elegance and comfort</li>
+                </ul>
+            </div>
+            
+            <div class="section-title">
+                <h2>Join the HOMEO Family</h2>
+            </div>
+            
+            <div class="about-section">
+                <p>When you purchase from HOMEO, you're not just buying pajamas – you're investing in quality sleep and becoming part of a community that values comfort, quality, and conscious living.</p>
+                
+                <p>We invite you to experience the difference of HOMEO pajamas and join us on our journey to revolutionize the way you sleep.</p>
+                
+                <p>For any questions or feedback, please <a href="{% url 'contact' %}">contact us</a>. We'd love to hear from you!</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <a href="{% url 'home' %}"> HOMEO</a>
+                </div>
+                <p>Your destination for premium quality pajamas and loungewear.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/homeobyhomeo?igsh=cW5qbzRhaDYycWxu&utm_source=ig_contact_invite"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@homeo79?_t=ZS-8vrdsDQph84&_r=1"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

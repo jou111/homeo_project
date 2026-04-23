@@ -1,0 +1,222 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMEO - Return Policy</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="header-left">
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="logo">
+                <a href="{% url 'home' %}"><h1> HOMEO</h1></a>
+            </div>
+            
+            <div class="header-right">
+                <div class="search-container">
+                    <div class="search" id="search">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-input-wrapper" id="searchInputWrapper">
+                            <input type="text" class="search-input" id="searchInput" placeholder="Search products..." />
+                        </div>
+                    </div>
+                </div>
+                <a href="{% url 'login' %}" class="user-icon"><i class="fas fa-user"></i></a>
+                <a href="{% url 'cart' %}" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="sidebar-overlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'products' %}">All Products</a></li>
+            <li class="submenu">
+                <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                <ul>
+                    {% if categories %}
+                        {% for category in categories %}
+                        <li><a href="{% url 'products' %}?category={{ category.id }}">{{ category.name }}</a></li>
+                        {% endfor %}
+                    {% else %}
+                        <li>No categories available</li>
+                    {% endif %}
+                </ul>
+            </li>
+            <li><a href="{% url 'return_policy' %}" class="active">Return Policy</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content return-policy-page">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a> &gt; 
+            <span>Return Policy</span>
+        </div>
+
+        <div class="section-title">
+            <h2>Return Policy</h2>
+        </div>
+
+        <div class="policy-content">
+            <div class="policy-section">
+                <h3>1. Return Eligibility</h3>
+                <p>We want you to be completely satisfied with your purchase. If you're not entirely happy with your order, we're here to help.</p>
+                <p>You may return your order within 30 days of receipt under the following conditions:</p>
+                <ul>
+                    <li>Items must be unworn, unwashed, and undamaged</li>
+                    <li>Original tags must still be attached</li>
+                    <li>Items must be returned in their original packaging</li>
+                    <li>A proof of purchase must be provided</li>
+                </ul>
+            </div>
+            
+            <div class="policy-section">
+                <h3>2. Non-Returnable Items</h3>
+                <p>For hygiene reasons, the following items cannot be returned:</p>
+                <ul>
+                    <li>Underwear</li>
+                    <li>Items marked as "Final Sale"</li>
+                    <li>Items that have been worn, washed, or damaged</li>
+                </ul>
+            </div>
+            
+            <div class="policy-section">
+                <h3>3. Return Process</h3>
+                <ol>
+                    <li>Contact our customer service team at info@homeo.com to request a return</li>
+                    <li>Our team will provide you with a Return Authorization Number (RA#)</li>
+                    <li>Pack the item(s) securely in their original packaging</li>
+                    <li>Include the RA# and your order number with your return</li>
+                    <li>Send the package to the address provided by our team</li>
+                </ol>
+                <p>Please note that return shipping costs are the responsibility of the customer unless the return is due to our error or a defective product.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h3>4. Refund Process</h3>
+                <p>Once your return is received and inspected, we will send you an email to notify you that we have received your returned item. We will also notify you of the approval or rejection of your refund.</p>
+                <p>If your return is approved, your refund will be processed, and a credit will automatically be applied to your original method of payment within 5-7 business days.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h3>5. Exchanges</h3>
+                <p>If you would like to exchange an item for a different size or color, please follow the return process and place a new order for the desired item. This ensures that your preferred item remains in stock during the return process.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h3>6. Damaged or Defective Items</h3>
+                <p>If you receive a damaged or defective item, please contact us within 48 hours of receipt. We will arrange for a return and replacement at no additional cost to you.</p>
+                <p>Please provide photos of the damaged or defective item to expedite the process.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h3>7. Contact Us</h3>
+                <p>If you have any questions about our return policy, please contact our customer service team:</p>
+                <ul>
+                    <li>Email: info@homeo.com</li>
+                    <li>Phone: +123 456 7890</li>
+                    <li>Hours: Monday - Friday, 9am - 5pm</li>
+                </ul>
+                <p>We are committed to providing excellent customer service and will work with you to ensure your satisfaction.</p>
+            </div>
+            
+            <div class="return-request-form">
+                <h3>Return Request Form</h3>
+                <form id="returnForm" method="post" action="{% url 'return_policy' %}">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="order_number">Order Number</label>
+                            <input type="text" id="order_number" name="order_number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="order_date">Order Date</label>
+                            <input type="date" id="order_date" name="order_date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reason">Reason for Return</label>
+                        <select id="reason" name="reason" required>
+                            <option value="">Select a reason</option>
+                            <option value="wrong-size">Wrong Size</option>
+                            <option value="wrong-item">Wrong Item Received</option>
+                            <option value="damaged">Item Damaged/Defective</option>
+                            <option value="not-as-described">Not as Described</option>
+                            <option value="changed-mind">Changed Mind</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="details">Additional Details</label>
+                        <textarea id="details" name="details" rows="4"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Submit Return Request</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <a href="{% url 'home' %}"> HOMEO</a>
+                </div>
+                <p>Your destination for premium quality pajamas and loungewear.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/homeobyhomeo?igsh=cW5qbzRhaDYycWxu&utm_source=ig_contact_invite"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@homeo79?_t=ZS-8vrdsDQph84&_r=1"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <script>
+        // احذف هذا الكود بالكامل أو قم بتعديله كما يلي
+        /*
+        document.getElementById('returnForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const orderNumber = document.getElementById('order-number').value;
+            const orderDate = document.getElementById('order-date').value;
+            const returnReason = document.getElementById('return-reason').value;
+            
+            // In a real application, you would send this data to the server
+            // For now, we'll just simulate a successful submission
+            alert('Return request submitted for Order #' + orderNumber + '. Our team will contact you within 24 hours.');
+            
+            // Reset the form
+            this.reset();
+        });
+        */
+    </script>
+</body>
+</html>

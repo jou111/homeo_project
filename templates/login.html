@@ -1,0 +1,267 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMEO - Login</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="header-left">
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="logo">
+                <a href="{% url 'home' %}"><h1> HOMEO</h1></a>
+            </div>
+            
+            <div class="header-right">
+                <div class="search-container">
+                    <div class="search" id="search">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-input-wrapper" id="searchInputWrapper">
+                            <input type="text" class="search-input" id="searchInput" placeholder="Search products..." />
+                        </div>
+                    </div>
+                </div>
+                {% if request.session.customer_id %}
+                <div class="user-menu">
+                    <a href="#" class="user-icon"><i class="fas fa-user"></i></a>
+                    <div class="user-dropdown">
+                        <div class="user-info">
+                            <span>{{ request.session.customer_name }}</span>
+                        </div>
+                        <ul>
+                            <li><a href="{% url 'logout' %}">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+                {% else %}
+                <a href="{% url 'login' %}" class="user-icon"><i class="fas fa-user"></i></a>
+                {% endif %}
+                <a href="{% url 'cart' %}" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="sidebar-overlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'products' %}">All Products</a></li>
+            <li class="submenu">
+                <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                <ul>
+                    <li><a href="{% url 'products' %}?category=silk">Silk Pajamas</a></li>
+                    <li><a href="{% url 'products' %}?category=cotton">Cotton Pajamas</a></li>
+                    <li><a href="{% url 'products' %}?category=lace">Lace Pajamas</a></li>
+                </ul>
+            </li>
+            <li><a href="{% url 'return_policy' %}">Return Policy</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content auth-page">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a> &gt; 
+            <span>Account</span>
+        </div>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab {% if not 'register' in request.POST %}active{% endif %}" data-tab="login">Login</button>
+                <button class="auth-tab {% if 'register' in request.POST %}active{% endif %}" data-tab="register">Register</button>
+            </div>
+            
+            <div class="auth-content">
+                <!-- Login Form -->
+                <form class="auth-form {% if not 'register' in request.POST %}active{% endif %}" id="loginForm" method="post" action="{% url 'login' %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        {{ login_form.email }}
+                        {% if login_form.email.errors %}
+                        <div class="error-message">{{ login_form.email.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        {{ login_form.password }}
+                        {% if login_form.password.errors %}
+                        <div class="error-message">{{ login_form.password.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="remember" name="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                    </div>
+                    
+                    {% if login_form.non_field_errors %}
+                    <div class="error-message">{{ login_form.non_field_errors.0 }}</div>
+                    {% endif %}
+                    
+                    <button type="submit" class="btn">Login</button>
+                </form>
+                
+                <!-- Register Form -->
+                <form class="auth-form {% if 'register' in request.POST %}active{% endif %}" id="registerForm" method="post" action="{% url 'login' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="register" value="1">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">First Name</label>
+                            {{ registration_form.first_name }}
+                            {% if registration_form.first_name.errors %}
+                            <div class="error-message">{{ registration_form.first_name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="last_name">Last Name</label>
+                            {{ registration_form.last_name }}
+                            {% if registration_form.last_name.errors %}
+                            <div class="error-message">{{ registration_form.last_name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        {{ registration_form.email }}
+                        {% if registration_form.email.errors %}
+                        <div class="error-message">{{ registration_form.email.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        {{ registration_form.phone }}
+                        {% if registration_form.phone.errors %}
+                        <div class="error-message">{{ registration_form.phone.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        {{ registration_form.password }}
+                        {% if registration_form.password.errors %}
+                        <div class="error-message">{{ registration_form.password.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password</label>
+                        {{ registration_form.confirm_password }}
+                        {% if registration_form.confirm_password.errors %}
+                        <div class="error-message">{{ registration_form.confirm_password.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="terms-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms" class="terms-label">
+                            I agree to the <a href="{% url 'return_policy' %}">Terms &amp; Conditions</a> and Privacy Policy
+                        </label>
+                    </div>
+                    
+                    {% if registration_form.non_field_errors %}
+                    <div class="error-message">{{ registration_form.non_field_errors.0 }}</div>
+                    {% endif %}
+                    
+                    <button type="submit" class="btn">Register</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <a href="{% url 'home' %}"> HOMEO</a>
+                </div>
+                <p>Your destination for premium quality pajamas and loungewear.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/homeobyhomeo?igsh=cW5qbzRhaDYycWxu&utm_source=ig_contact_invite"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@homeo79?_t=ZS-8vrdsDQph84&_r=1"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <script>
+        // Tab Switching Logic
+        const tabs = document.querySelectorAll('.auth-tab');
+        const forms = document.querySelectorAll('.auth-form');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and forms
+                tabs.forEach(tab => tab.classList.remove('active'));
+                forms.forEach(form => form.classList.remove('active'));
+                
+                // Add active class to selected tab and form
+                tab.classList.add('active');
+                document.getElementById(tabId + 'Form').classList.add('active');
+            });
+        });
+        
+        // Email availability check - only for registration form
+        const registerEmailInput = document.querySelector('#registerForm #id_email');
+        if (registerEmailInput) {
+            registerEmailInput.addEventListener('blur', function() {
+                const email = this.value;
+                if (email) {
+                    fetch(`{% url 'check_email' %}?email=${email}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.is_taken) {
+                                this.setCustomValidity('This email is already registered');
+                                this.reportValidity();
+                            } else {
+                                this.setCustomValidity('');
+                            }
+                        });
+                }
+            });
+        }
+    </script>
+</body>
+</html>

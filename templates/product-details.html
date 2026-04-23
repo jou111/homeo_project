@@ -1,0 +1,541 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - Product Details</title>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .product-images {
+            position: relative;
+            width: 100%;
+            max-width: 500px; /* Or your desired max-width */
+            margin: 0 auto;
+        }
+        .swiper {
+            width: 100%;
+        }
+        .main-swiper {
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .main-swiper .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+        .thumb-swiper {
+            height: 100px;
+        }
+        .thumb-swiper .swiper-slide {
+            opacity: 0.6;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: opacity 0.3s ease, border-color 0.3s ease;
+        }
+        .thumb-swiper .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .thumb-swiper .swiper-slide-thumb-active {
+            opacity: 1;
+            border-color: #B37952;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="header-left">
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="logo">
+                <a href="{% url 'home' %}"><h1> HOMEO</h1></a>
+            </div>
+            
+            <div class="header-right">
+                <div class="search-container">
+                    <div class="search" id="search">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-input-wrapper" id="searchInputWrapper">
+                            <input type="text" class="search-input" id="searchInput" placeholder="Search products..." />
+                        </div>
+                    </div>
+                </div>
+                <a href="{% url 'login' %}" class="user-icon"><i class="fas fa-user"></i></a>
+                <a href="{% url 'cart' %}" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="sidebar-overlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'products' %}">All Products</a></li>
+            <li class="submenu">
+                <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                <ul>
+                    <li><a href="{% url 'products' %}?category=silk">Silk Pajamas</a></li>
+                    <li><a href="{% url 'products' %}?category=cotton">Cotton Pajamas</a></li>
+                    <li><a href="{% url 'products' %}?category=lace">Lace Pajamas</a></li>
+                </ul>
+            </li>
+            <li><a href="{% url 'return_policy' %}">Return Policy</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content product-detail-page">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a> &gt; 
+            <a href="{% url 'products' %}">Products</a> &gt;
+            <span>{{ product.name }}</span>
+        </div>
+
+        <div class="product-detail-container">
+            <div class="product-images">
+                {% if total_inventory == 0 %}
+                <span class="sold-out-badge">Sold Out</span>
+                {% endif %}
+                <div class="swiper main-swiper">
+                    <div class="swiper-wrapper">
+                        {% if product.image %}
+                        <div class="swiper-slide">
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        </div>
+                        {% endif %}
+                        {% for image in additional_images %}
+                        <div class="swiper-slide">
+                            <img src="{{ image.image.url }}" alt="{{ product.name }} - Image {{ forloop.counter }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+                <div thumbsSlider="" class="swiper thumb-swiper">
+                    <div class="swiper-wrapper">
+                        {% if product.image %}
+                        <div class="swiper-slide">
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        </div>
+                        {% endif %}
+                        {% for image in additional_images %}
+                        <div class="swiper-slide">
+                            <img src="{{ image.image.url }}" alt="{{ product.name }} - Image {{ forloop.counter }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="product-info">
+                <h1>{{ product.name }}</h1>
+                <div class="product-meta">
+                    <div class="product-price">
+                        {% if product.discount_price %}
+                        <span class="old-price">{{ product.price }} EGP</span>
+                        <span class="price">{{ product.discount_price }} EGP</span>
+                        {% else %}
+                        <span class="price">{{ product.price }} EGP</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <p class="product-description">
+                    {{ product.description }}
+                </p>
+                <div class="product-options">
+                    <div class="size-options">
+                        <h3>Size</h3>
+                        <div class="size-selector">
+                            {% for size in available_sizes %}
+                            <input type="radio" name="size" id="size-{{ size.id }}" value="{{ size.id }}" data-size-id="{{ size.id }}" {% if forloop.first %}checked{% endif %}>
+                            <label for="size-{{ size.id }}">{{ size.name }}</label>
+                            {% empty %}
+                            <p>No sizes available.</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="color-options">
+                        <h3>Color</h3>
+                        <div class="color-selector">
+                            {% for color in available_colors %}
+                            <div>
+                                <input type="radio" name="color" id="color-{{ color.id }}" value="{{ color.id }}" data-color-id="{{ color.id }}" data-color-code="{{ color.code }}" {% if forloop.first %}checked{% endif %} style="display: none;">
+                                <label for="color-{{ color.id }}" style="display: inline-block; width: 30px; height: 30px; border-radius: 50%; background-color: {% if color.code|slice:":1" == '#' %}{{ color.code }}{% else %}#{{ color.code }}{% endif %}; border: 2px solid #ddd; margin: 0 5px; cursor: pointer;"></label>
+                            </div>
+                            {% empty %}
+                            <p>No colors available.</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="quantity-selector">
+                        <h3>Quantity</h3>
+                        <div class="quantity-control">
+                            <button type="button" class="quantity-btn" id="decrement-btn">-</button>
+                            <input type="number" id="quantity" value="1" min="1">
+                            <button type="button" class="quantity-btn" id="increment-btn">+</button>
+                        </div>
+                        <div class="stock-status">
+                            <span id="stock-message"></span>
+                        </div>
+                    </div>
+                    {% if total_inventory > 0 %}
+                    <button class="add-to-cart-btn" id="add-to-cart-btn">
+                        Add to Cart <i class="fas fa-shopping-cart"></i>
+                    </button>
+                    {% else %}
+                    <button class="add-to-cart-btn" id="add-to-cart-btn" disabled>
+                        Out of Stock
+                    </button>
+                    {% endif %}
+                </div>
+                <div class="product-details">
+                    <h3>Product Details</h3>
+                    <ul>
+                        <li>Category: {{ product.category.name }}</li>
+                        <li>Product ID: {{ product.id }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <section class="related-products">
+            <div class="section-title">
+                <h2>You May Also Like</h2>
+            </div>
+            <div class="products-grid">
+                {% for related_product in related_products %}
+                <div class="product-card" data-id="{{ related_product.id }}" data-category="{{ related_product.category.name|lower }}">
+                    <div class="product-image">
+                        <a href="{% url 'product_details' related_product.id %}">
+                            {% if related_product.image %}
+                            <img src="{{ related_product.image.url }}" alt="{{ related_product.name }}">
+                            {% else %}
+                            <img src="{% static 'images/placeholder.jpg' %}" alt="{{ related_product.name }}">
+                            {% endif %}
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">{{ related_product.name }}</h3>
+                        <div class="product-price">
+                            <div>
+                                {% if related_product.discount_price %}
+                                <span class="old-price">{{ related_product.price }} EGP</span>
+                                <span class="price">{{ related_product.discount_price }} EGP</span>
+                                {% else %}
+                                <span class="price">{{ related_product.price }} EGP</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No related products available.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <a href="{% url 'home' %}"> HOMEO</a>
+                </div>
+                <p>Your destination for premium quality pajamas and loungewear.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/homeobyhomeo?igsh=cW5qbzRhaDYycWxu&utm_source=ig_contact_invite"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@homeo79?_t=ZS-8vrdsDQph84&_r=1"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'products' %}">Products</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                    <li><a href="{% url 'return_policy' %}">Return Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Egypt,Cairo </p>
+                <p><i class="fas fa-envelope"></i> info@homeo.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 homeo. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="{% static 'js/script.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var thumbSwiper = new Swiper(".thumb-swiper", {
+                spaceBetween: 10,
+                slidesPerView: 4,
+                freeMode: true,
+                watchSlidesProgress: true,
+            });
+            var mainSwiper = new Swiper(".main-swiper", {
+                spaceBetween: 10,
+                navigation: {
+                    nextEl: ".swiper-button-next",
+                    prevEl: ".swiper-button-prev",
+                },
+                thumbs: {
+                    swiper: thumbSwiper,
+                },
+            });
+
+            const colorInputs = document.querySelectorAll('input[name="color"]');
+            const checkedColor = document.querySelector('input[name="color"]:checked');
+            if (checkedColor) {
+                const label = document.querySelector(`label[for="${checkedColor.id}"]`);
+                if(label) {
+                    label.style.border = '2px solid #B37952';
+                    label.style.transform = 'scale(1.1)';
+                    label.style.boxShadow = '0 0 5px rgba(0, 0, 0, 0.3)';
+                }
+            }
+            colorInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    document.querySelectorAll('label[for^="color-"]').forEach(label => {
+                        label.style.border = '2px solid #ddd';
+                        label.style.transform = 'scale(1)';
+                        label.style.boxShadow = 'none';
+                    });
+                    const label = document.querySelector(`label[for="${this.id}"]`);
+                    if (label) {
+                        label.style.border = '2px solid #B37952';
+                        label.style.transform = 'scale(1.1)';
+                        label.style.boxShadow = '0 0 5px rgba(0, 0, 0, 0.3)';
+                    }
+                });
+            });
+
+            // Product Image Swiper
+            var thumbSwiper = new Swiper(".thumb-swiper", {
+                spaceBetween: 10,
+                slidesPerView: 4,
+                freeMode: true,
+                watchSlidesProgress: true,
+            });
+            var mainSwiper = new Swiper(".main-swiper", {
+                spaceBetween: 10,
+                navigation: {
+                    nextEl: ".swiper-button-next",
+                    prevEl: ".swiper-button-prev",
+                },
+                thumbs: {
+                    swiper: thumbSwiper,
+                },
+            });
+
+            // Variant Selection Logic
+            const inventoryMap = JSON.parse('{{ inventory_map|escapejs }}');
+            const sizeSelectors = document.querySelectorAll('input[name="size"]');
+            const colorSelectors = document.querySelectorAll('input[name="color"]');
+            const quantityInput = document.getElementById('quantity');
+            const decrementBtn = document.getElementById('decrement-btn');
+            const incrementBtn = document.getElementById('increment-btn');
+            const stockMessage = document.getElementById('stock-message');
+            const addToCartBtn = document.getElementById('add-to-cart-btn');
+
+            function updateStockStatus() {
+                const selectedSize = document.querySelector('input[name="size"]:checked');
+                const selectedColor = document.querySelector('input[name="color"]:checked');
+
+                if (!selectedSize || !selectedColor) {
+                    stockMessage.textContent = 'Please select size and color.';
+                    addToCartBtn.disabled = true;
+                    quantityInput.disabled = true;
+                    decrementBtn.disabled = true;
+                    incrementBtn.disabled = true;
+                    return;
+                }
+
+                const variantKey = `${selectedSize.value}_${selectedColor.value}`;
+                const stock = inventoryMap[variantKey];
+
+                if (stock !== undefined && stock > 0) {
+                    stockMessage.textContent = 'In Stock';
+                    stockMessage.style.color = 'green';
+                    quantityInput.max = stock;
+                    addToCartBtn.disabled = false;
+                    quantityInput.disabled = false;
+                    decrementBtn.disabled = false;
+                    incrementBtn.disabled = false;
+                } else {
+                    stockMessage.textContent = 'Out of Stock';
+                    stockMessage.style.color = 'red';
+                    quantityInput.max = 0;
+                    addToCartBtn.disabled = true;
+                    quantityInput.disabled = true;
+                    decrementBtn.disabled = true;
+                    incrementBtn.disabled = true;
+                }
+                quantityInput.value = 1; // Reset quantity on change
+            }
+
+            sizeSelectors.forEach(s => s.addEventListener('change', updateStockStatus));
+            colorSelectors.forEach(c => c.addEventListener('change', updateStockStatus));
+
+            incrementBtn.addEventListener('click', () => {
+                let currentVal = parseInt(quantityInput.value);
+                let maxVal = parseInt(quantityInput.max);
+                if (currentVal < maxVal) {
+                    quantityInput.value = currentVal + 1;
+                }
+            });
+
+            decrementBtn.addEventListener('click', () => {
+                let currentVal = parseInt(quantityInput.value);
+                if (currentVal > 1) {
+                    quantityInput.value = currentVal - 1;
+                }
+            });
+            
+            // Initial check
+            updateStockStatus();
+
+            // Link the function to the button
+            addToCartBtn.addEventListener('click', addToCart);
+        });
+
+        function addToCart() {
+            const addToCartBtn = document.getElementById('add-to-cart-btn');
+            if (addToCartBtn.classList.contains('is-adding') || addToCartBtn.disabled) {
+                return;
+            }
+
+            const selectedSizeInput = document.querySelector('input[name="size"]:checked');
+            const selectedColorInput = document.querySelector('input[name="color"]:checked');
+            const quantityInput = document.getElementById('quantity');
+            
+            // Ensure variant is selected
+            if (!selectedSizeInput || !selectedColorInput) {
+                alert('Please select a size and color.');
+                return;
+            }
+
+            const productId = {{ product.id }};
+            const sizeId = parseInt(selectedSizeInput.value, 10);
+            const colorId = parseInt(selectedColorInput.value, 10);
+            const quantity = parseInt(quantityInput.value, 10);
+
+            // Re-check stock from inventoryMap just in case
+            const inventoryMap = JSON.parse('{{ inventory_map|escapejs }}');
+            const variantKey = `${sizeId}_${colorId}`;
+            const stock = inventoryMap[variantKey];
+
+            if (quantity > stock) {
+                alert('The requested quantity is not available in stock.');
+                return;
+            }
+            
+            const productName = "{{ product.name|escapejs }}";
+            const productPrice = parseFloat("{{ product.discount_price|default:product.price }}");
+            const productImage = document.querySelector('.main-swiper .swiper-slide-active img').src;
+            const sizeName = document.querySelector(`label[for="size-${sizeId}"]`).textContent;
+            const colorCode = selectedColorInput.dataset.colorCode; // Assuming you add data-color-code="{{ color.code }}" to your input
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            const existingItemIndex = cart.findIndex(item => 
+                item.product_id === productId && 
+                item.size_id === sizeId && 
+                item.color_id === colorId
+            );
+
+            if (existingItemIndex > -1) {
+                // Item exists, update quantity, check against stock
+                const newQuantity = cart[existingItemIndex].quantity + quantity;
+                if (newQuantity > stock) {
+                    alert('Adding this quantity would exceed available stock.');
+                    return;
+                }
+                cart[existingItemIndex].quantity = newQuantity;
+            } else {
+                // Add new item to cart
+                cart.push({ 
+                    product_id: productId, 
+                    size_id: sizeId,
+                    color_id: colorId,
+                    name: productName, 
+                    price: productPrice, 
+                    image: productImage, 
+                    quantity: quantity, 
+                    size_name: sizeName, 
+                    color_code: colorCode 
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount(); // This function should exist in your global script to update the cart icon count
+
+            // --- Visual Feedback ---
+            addToCartBtn.classList.add('is-adding');
+            const originalText = addToCartBtn.innerHTML;
+            addToCartBtn.innerHTML = '<i class="fas fa-check"></i> Added!';
+            addToCartBtn.style.backgroundColor = '#4CAF50';
+            
+            setTimeout(() => {
+                addToCartBtn.innerHTML = originalText;
+                addToCartBtn.style.backgroundColor = '';
+                addToCartBtn.classList.remove('is-adding');
+            }, 2000);
+
+            const cartCount = document.getElementById('cart-count');
+            if (cartCount) {
+                cartCount.style.transform = 'scale(1.5)';
+                setTimeout(() => {
+                    cartCount.style.transform = 'scale(1)';
+                }, 300);
+            }
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountEl = document.getElementById('cart-count');
+            if (cartCountEl) {
+                cartCountEl.textContent = totalItems;
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html>

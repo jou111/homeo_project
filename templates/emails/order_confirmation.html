@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد طلبك - HOMEO</title>
+    <style>
+        :root {
+            --primary-color: #b37952;
+            --secondary-color: #b0a494;
+            --dark-color: #a0a585;
+            --light-color: #e8e7d5;
+            --text-color: #724323;
+            --white: #ffffff;
+            --gray: #e0e0e0;
+            --dark-gray: #777;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--white);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 300;
+            font-family: 'Playfair Display', serif;
+        }
+        .content {
+            padding: 30px;
+        }
+        .greeting {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        .order-info {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary-color);
+        }
+        .order-number {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .customer-info {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .shipping-info {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--dark-color);
+        }
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .products-table th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px;
+            text-align: right;
+        }
+        .products-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--gray);
+        }
+        .products-table tr:nth-child(even) {
+            background-color: var(--light-color);
+        }
+        .total-section {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+        .total-final {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+            border-top: 2px solid var(--primary-color);
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        .footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+        }
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        .info-label {
+            font-weight: bold;
+            color: var(--text-color);
+        }
+        .info-value {
+            color: var(--dark-gray);
+        }
+        .additional-info {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .section-title {
+            color: var(--text-color);
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>HOMEO</h1>
+            <p>تأكيد طلبك</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Greeting -->
+            <div class="greeting">
+                مرحباً {{ customer_name }}،
+                <br>
+                شكراً لك على طلبك! نؤكد استلام طلبك وهو الآن قيد المعالجة.
+            </div>
+
+            <!-- Order Information -->
+            <div class="order-info">
+                <div class="order-number">رقم الطلب: {{ order.order_number }}</div>
+                <div class="status-badge">في الانتظار</div>
+                <p>تاريخ الطلب: {{ order.created_at|date:"Y-m-d H:i" }}</p>
+            </div>
+
+            <!-- Customer Information -->
+            <div class="customer-info">
+                <h3 class="section-title">معلومات العميل</h3>
+                <div class="info-label">الاسم:</div>
+                <div class="info-value">{{ customer_name }}</div>
+                <br>
+                <div class="info-label">رقم الهاتف:</div>
+                <div class="info-value">{{ order.phone }}</div>
+            </div>
+
+            <!-- Shipping Information -->
+            <div class="shipping-info">
+                <h3 class="section-title">معلومات الشحن</h3>
+                <div class="info-label">العنوان:</div>
+                <div class="info-value">{{ order.shipping_address }}</div>
+                <br>
+                <div class="info-label">المدينة:</div>
+                <div class="info-value">{{ order.shipping_city }}</div>
+                <br>
+                <div class="info-label">المنطقة:</div>
+                <div class="info-value">{{ order.shipping_district }}</div>
+            </div>
+
+            <!-- Products Table -->
+            <h3 class="section-title">المنتجات المطلوبة</h3>
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>المنتج</th>
+                        <th>المقاس</th>
+                        <th>اللون</th>
+                        <th>الكمية</th>
+                        <th>السعر</th>
+                        <th>الإجمالي</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order_items %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.size }}</td>
+                        <td>{{ item.color }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.price }} EGP</td>
+                        <td>{{ item.total }} EGP</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- Total Section -->
+            <div class="total-section">
+                <div class="total-row">
+                    <span>المجموع الفرعي:</span>
+                    <span>{{ subtotal }} EGP</span>
+                </div>
+                <div class="total-row">
+                    <span>تكلفة الشحن:</span>
+                    <span>{{ shipping_cost }} EGP</span>
+                </div>
+                <div class="total-row total-final">
+                    <span>الإجمالي الكلي:</span>
+                    <span>{{ total }} EGP</span>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="additional-info">
+                <h3 class="section-title">معلومات إضافية</h3>
+                <ul style="margin: 0; padding-right: 20px;">
+                    <li>سيتم التواصل معك قريباً لتأكيد الطلب</li>
+                    <li>مدة التوصيل المتوقعة: 2-5 أيام عمل</li>
+                    <li>يمكنك تتبع طلبك من خلال رقم الطلب</li>
+                    <li>للاستفسارات: تواصل معنا على البريد الإلكتروني أو الهاتف</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>شكراً لك على اختيار HOMEO</p>
+            <p>للاستفسارات: <a href="mailto:support@homeo.com">support@homeo.com</a></p>
+            <p>© 2024 HOMEO. جميع الحقوق محفوظة.</p>
+        </div>
+    </div>
+</body>
+</html> 

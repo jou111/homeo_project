@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Order Received!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .content {
+            padding: 20px;
+        }
+        .content h2 {
+            color: #4CAF50;
+        }
+        .customer-details, .order-details {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-left: 5px solid #4CAF50;
+        }
+        .customer-details p {
+            margin: 5px 0;
+            line-height: 1.8;
+        }
+        .order-summary {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .order-summary th, .order-summary td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        .order-summary th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .total-row td {
+            font-weight: bold;
+            font-size: 1.1em;
+            border-top: 2px solid #ddd;
+        }
+        .grand-total td {
+            color: #4CAF50;
+            font-size: 1.2em;
+        }
+        .footer {
+            text-align: center;
+            font-size: 0.9em;
+            color: #777;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>New Order Received!</h1>
+        </div>
+        <div class="content">
+            <h2>A new order was received on {% now "Y-m-d H:i" %}</h2>
+            
+            <div class="customer-details">
+                <h3>Customer Details:</h3>
+                <p><strong>Name:</strong> {{ first_name }} {{ last_name }}</p>
+                <p><strong>Email:</strong> {{ email }}</p>
+                <p><strong>Phone:</strong> {{ phone }}</p>
+                <p><strong>Address:</strong> {{ address }}, {{ district }}, {{ city }}</p>
+                {% if notes %}
+                <p><strong>Order Notes:</strong> {{ notes }}</p>
+                {% endif %}
+            </div>
+
+            <div class="order-details">
+                <h3>Order Details (ID: #{{ order_id }}):</h3>
+                <table class="order-summary">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td>{{ item.product_name }} (Size: {{ item.size }})</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.price }} EGP</td>
+                        </tr>
+                        {% endfor %}
+                        <tr class="total-row">
+                            <td colspan="2">Subtotal</td>
+                            <td>{{ subtotal }} EGP</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="2">Shipping</td>
+                            <td>{{ shipping }} EGP</td>
+                        </tr>
+                        <tr class="total-row grand-total">
+                            <td colspan="2">Grand Total</td>
+                            <td>{{ total_price }} EGP</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="footer">
+            <p>This email was sent automatically from the Order Management System.</p>
+        </div>
+    </div>
+</body>
+</html> 
